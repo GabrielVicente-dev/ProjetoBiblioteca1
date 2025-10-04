@@ -1,0 +1,25 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# Sistema
+*.DS_Store
+Thumbs.db
+
+# Publicações temporárias
+*.publishsettings

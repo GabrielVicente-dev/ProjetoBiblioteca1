@@ -1,0 +1,58 @@
+﻿@using ProjetoBiblioteca.Autenticacao
+@{
+    var isLogged = Context.Session.GetInt32(SessionKeys.UserId).HasValue;
+    var role = Context.Session.GetString(SessionKeys.UserRole);
+    var userName = Context.Session.GetString(SessionKeys.UserName);
+}
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Biblioteca</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />  <!-- 1x só -->
+    @RenderSection("Styles", required: false)
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+
+
+
+
+</head>
+<body>
+    <header>
+        @if (isLogged)
+        {
+            <nav class="topnav">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Livro" asp-action="Index">Livros</a>
+                <a asp-controller="Autor" asp-action="Index">Autores</a>
+                <a asp-controller="Editora" asp-action="Index">Editoras</a>
+                <a asp-controller="Genero" asp-action="Index">Gêneros</a>
+
+                @* ajuste o texto se sua role for "Admin" *@
+                @if (role == "Adm")
+                {
+                    <a asp-controller="Usuarios" asp-action="CriarUsuario">Usuários</a>
+                }
+
+                <span class="spacer"></span>
+                <span>Olá, @userName</span>
+                <form asp-controller="Auth" asp-action="Logout" method="post" style="display:inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-link">Sair</button>
+                </form>
+            </nav>
+        }
+    </header>
+
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

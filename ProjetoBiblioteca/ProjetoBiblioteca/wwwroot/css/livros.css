@@ -1,0 +1,81 @@
+﻿namespace ProjetoBiblioteca.wwwroot.css
+/* --- Estilo para a página de Livros --- */
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #1e3a8a; /* azul escuro */
+}
+
+/* Link "Novo Livro" */
+a[asp-action="Criar"] {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 6px 12px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+    a[asp-action="Criar"]:hover {
+        background: #1d4ed8;
+    }
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+thead {
+    background: #f3f4f6; /* cinza claro */
+}
+
+    thead th {
+        padding: 10px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Links de ação (Editar, Excluir) */
+a[asp-action="Editar"],
+form button[type="submit"] {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Editar (azul) */
+a[asp-action="Editar"] {
+    background: #3b82f6;
+    color: #fff;
+}
+
+    a[asp-action="Editar"]:hover {
+        background: #2563eb;
+    }
+
+/* Excluir (vermelho) */
+form button[type="submit"] {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+}
+
+    form button[type="submit"]:hover {
+        background: #dc2626;
+    }
