@@ -1,8 +1,66 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="stats">
+    <div class="stat">
+        <div class="kpi">@ViewBag.TotalLivros</div>
+        <div class="label">Livros</div>
+    </div>
+    <div class="stat">
+        <div class="kpi">@ViewBag.Disponiveis</div>
+        <div class="label">Disponíveis</div>
+    </div>
+    <div class="stat">
+        <div class="kpi">@ViewBag.EmprestimosAbertos</div>
+        <div class="label">Empréstimos Abertos</div>
+    </div>
 </div>
+
+<div class="home-grid">
+    <div class="home-card">
+        <h3>Cadastro rápido</h3>
+        <p>Adicione novos títulos ao acervo.</p>
+        <a class="btn btn-primary" asp-controller="Livro" asp-action="Criar">Cadastrar livro</a>
+    </div>
+
+    <div class="home-card">
+        <h3>Gerenciar autores</h3>
+        <p>Inclua, edite e remova autores.</p>
+        <a class="btn" asp-controller="Autor" asp-action="Index">Abrir autores</a>
+    </div>
+
+    <div class="home-card">
+        <h3>Editoras & Gêneros</h3>
+        <p>Organize o catálogo por editora e gênero.</p>
+        <a class="btn" asp-controller="Editora" asp-action="Index">Editoras</a>
+        <a class="btn" asp-controller="Genero" asp-action="Index" style="margin-left:8px;">Gêneros</a>
+    </div>
+</div>
+
+@if (ViewBag.UltimosLivros != null)
+{
+    <div class="table-wrap">
+        <table class="table-min">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Gênero</th>
+                    <th>Disp.</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var l in ViewBag.UltimosLivros)
+                {
+                    <tr>
+                        <td>@l.Titulo</td>
+                        <td>@l.Autor</td>
+                        <td>@l.Genero</td>
+                        <td>@l.QuantidadeDisponivel</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
